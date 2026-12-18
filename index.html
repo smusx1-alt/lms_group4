@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Academic Registry — Student Registration & LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- AUTHENTICATION GATE -->
+  <section id="auth-screen" class="auth-layout" data-role-bg="student" aria-label="Authentication Portal">
+    <aside class="auth-editorial">
+      <div class="auth-bg-layer auth-bg-student" aria-hidden="true"></div>
+      <div class="auth-bg-layer auth-bg-staff" aria-hidden="true"></div>
+      <div class="auth-editorial-scrim"></div>
+
+      <div class="auth-editorial-content">
+        <div class="brand-mark">
+          <span class="brand-code">VAR / 04</span>
+          <h1>Veritas<br>Academic<br>Registry</h1>
+        </div>
+        <p class="auth-lead">
+          Client-side student registration, department curriculum, attendance tracking, and grade ledger engineered for zero-backend prototyping.
+        </p>
+        <div class="auth-meta">
+          <div>
+            <span class="meta-label">Architecture</span>
+            <span class="meta-value">HTML · CSS · JS · JSON</span>
+          </div>
+          <div>
+            <span class="meta-label">Persistence</span>
+            <span class="meta-value">localStorage Sync</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-top-bar">
+        <div class="auth-tabs" role="tablist" aria-label="Login role">
+          <button type="button" id="tab-student" class="auth-tab is-active" role="tab" aria-selected="true" aria-controls="form-student-login">
+            Student Portal
+          </button>
+          <button type="button" id="tab-staff" class="auth-tab" role="tab" aria-selected="false" aria-controls="form-staff-login">
+            Teacher / Staff
+          </button>
+        </div>
+
+        <div class="theme-control">
+          <span class="pill theme-badge" data-theme-badge>MODE: LIGHT</span>
+          <button type="button" class="btn btn-outline theme-toggle" data-theme-toggle aria-label="Toggle dark or light mode">
+            <span class="theme-toggle-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <form id="form-student-login" class="auth-form" role="tabpanel" novalidate>
+        <h2>Student Sign In</h2>
+        <p class="form-hint">Access your department courses, attendance percentages, grades, and advisor messages.</p>
+
+        <div class="field">
+          <label for="student-id">Student ID</label>
+          <input id="student-id" name="id" type="text" placeholder="Enter Student ID" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="student-password">Password</label>
+          <div class="password-group">
+            <input id="student-password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle-password="student-password" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Enter Student Workspace</button>
+        <p id="student-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <form id="form-staff-login" class="auth-form" role="tabpanel" hidden novalidate>
+        <h2>Faculty &amp; Registrar Sign In</h2>
+        <p class="form-hint">Register students, manage departments &amp; courses, record attendance, and maintain grades.</p>
+
+        <div class="field">
+          <label for="staff-id">Staff ID</label>
+          <input id="staff-id" name="id" type="text" placeholder="Enter Staff ID" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="staff-password">Password</label>
+          <div class="password-group">
+            <input id="staff-password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle-password="staff-password" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Enter Staff Console</button>
+        <p id="staff-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <p class="prototype-note">
+        Note: Client-side authentication is strictly for static UI prototyping and does not replace server-side security.
+      </p>
+    </main>
+  </section>
+
+  <!-- APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-head">
+        <span class="brand-code">VAR / 04</span>
+        <strong class="sidebar-title">Veritas LMS</strong>
+      </div>
+
+      <div id="mode-indicator" class="mode-badge">STUDENT MODE</div>
+
+      <div class="user-card" aria-label="Current user profile">
+        <span class="meta-label">Signed In As</span>
+        <div id="user-name" class="user-name">—</div>
+        <div class="user-sub">
+          <span id="user-id" class="mono">—</span>
+          <span id="user-class">—</span>
+        </div>
+        <div id="user-dept" class="user-dept mono">—</div>
+      </div>
+
+      <nav class="nav-list" aria-label="Workspace views">
+        <button type="button" class="nav-link is-active" data-view="feed">
+          <span class="nav-index">01</span> News Feed
+        </button>
+        <button type="button" class="nav-link" data-view="courses">
+          <span class="nav-index">02</span> Courses &amp; Sessions
+        </button>
+        <button type="button" class="nav-link" data-view="attendance">
+          <span class="nav-index">03</span> Attendance
+        </button>
+        <button type="button" class="nav-link" data-view="results">
+          <span class="nav-index">04</span> Results &amp; Status
+        </button>
+        <button type="button" class="nav-link" data-view="messages">
+          <span class="nav-index">05</span> Messages
+        </button>
+        <button type="button" class="nav-link staff-only" data-view="register" hidden>
+          <span class="nav-index">06</span> Register &amp; Roster
+        </button>
+        <button type="button" class="nav-link staff-only" data-view="curriculum" hidden>
+          <span class="nav-index">07</span> Manage Depts &amp; Courses
+        </button>
+        <button type="button" class="nav-link staff-only" data-view="publish" hidden>
+          <span class="nav-index">08</span> Publish &amp; Grades
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" id="btn-logout" class="btn btn-ghost btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <span id="topbar-eyebrow" class="meta-label">Academic Stream</span>
+          <h1 id="topbar-heading">News Feed</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="sync-status" class="pill mono">SYNCED</span>
+          <span class="pill theme-badge" data-theme-badge>MODE: LIGHT</span>
+          <button type="button" class="btn btn-outline theme-toggle" data-theme-toggle aria-label="Toggle dark or light mode">
+            <span class="theme-toggle-label">Dark Mode</span>
+          </button>
+          <button type="button" id="btn-export-json" class="btn btn-outline staff-only" hidden>Export JSON</button>
+          <button type="button" id="btn-reset-data" class="btn btn-danger-outline staff-only" hidden>Reset Demo</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- VIEW 1: NEWS FEED -->
+        <section id="view-feed" class="view-section">
+          <div class="editorial-split">
+            <div class="feed-controls panel">
+              <div class="panel-head">
+                <h2>Dispatch Filters</h2>
+                <span id="feed-count" class="mono muted">0 items</span>
+              </div>
+              <div class="field">
+                <label for="filter-course">Course</label>
+                <select id="filter-course">
+                  <option value="ALL">All Courses</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-type">Item Type</label>
+                <select id="filter-type">
+                  <option value="ALL">All Types</option>
+                  <option value="Material">Material</option>
+                  <option value="Assignment">Assignment</option>
+                  <option value="Test">Test</option>
+                </select>
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="swatch swatch-material"></span> Material</div>
+                <div class="legend-item"><span class="swatch swatch-assignment"></span> Assignment</div>
+                <div class="legend-item"><span class="swatch swatch-test"></span> Test</div>
+              </div>
+            </div>
+
+            <div class="feed-stream" id="feed-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: COURSES & SESSIONS -->
+        <section id="view-courses" class="view-section" hidden>
+          <div class="panel" style="margin-bottom: 1.5rem;">
+            <div class="panel-head">
+              <h2 id="dept-sessions-title">Department Sessions</h2>
+              <span id="dept-sessions-count" class="mono muted">—</span>
+            </div>
+            <div id="dept-sessions-grid" class="courses-grid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Technical Courses Directory</h2>
+              <span id="courses-count" class="mono muted">0 courses</span>
+            </div>
+            <div id="courses-grid" class="courses-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ATTENDANCE -->
+        <section id="view-attendance" class="view-section" hidden>
+          <div class="editorial-split">
+            <div class="panel staff-only" hidden>
+              <div class="panel-head">
+                <h2>Record Attendance</h2>
+              </div>
+              <form id="form-attendance">
+                <div class="field">
+                  <label for="att-student">Student</label>
+                  <select id="att-student" required></select>
+                </div>
+                <div class="field">
+                  <label for="att-session">Session / Class</label>
+                  <select id="att-session" required></select>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="att-attended">Attended</label>
+                    <input id="att-attended" type="number" min="0" value="8" required>
+                  </div>
+                  <div class="field">
+                    <label for="att-total">Total Held</label>
+                    <input id="att-total" type="number" min="1" value="10" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Attendance</button>
+                <p id="att-feedback" class="form-success" hidden></p>
+              </form>
+            </div>
+
+            <div class="panel attendance-panel-full">
+              <div class="panel-head">
+                <h2 id="attendance-heading">My Attendance Percentage</h2>
+                <span id="attendance-summary" class="mono muted">—</span>
+              </div>
+              <div id="attendance-list" class="attendance-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: RESULTS & PASS/FAIL STATUS -->
+        <section id="view-results" class="view-section" hidden>
+          <div id="student-standing-card" class="standing-card" hidden>
+            <div>
+              <span class="meta-label">Academic Year Standing</span>
+              <h2 id="standing-title">—</h2>
+              <p id="standing-detail" class="muted">Calculated across recorded courses (Pass threshold: 60%).</p>
+            </div>
+            <div class="standing-metrics">
+              <div class="standing-avg mono" id="standing-avg">—%</div>
+              <span id="standing-badge" class="pill">—</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 id="results-heading">Academic Results</h2>
+              <span id="results-summary" class="mono muted">—</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="staff-col" hidden>Student ID</th>
+                    <th scope="col" class="staff-col" hidden>Name</th>
+                    <th scope="col">Course</th>
+                    <th scope="col" class="num-col">Score</th>
+                    <th scope="col">Grade</th>
+                    <th scope="col" class="staff-col" hidden>Standing</th>
+                  </tr>
+                </thead>
+                <tbody id="results-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MESSAGES -->
+        <section id="view-messages" class="view-section" hidden>
+          <div class="editorial-split">
+            <form id="form-message" class="panel">
+              <div class="panel-head">
+                <h2>New Message</h2>
+              </div>
+              <div class="field">
+                <label for="msg-recipient">Recipient</label>
+                <select id="msg-recipient" required></select>
+              </div>
+              <div class="field">
+                <label for="msg-text">Message</label>
+                <textarea id="msg-text" rows="4" placeholder="Write a concise academic inquiry or update..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Inbox &amp; Sent</h2>
+                <span id="msg-count" class="mono muted">0 messages</span>
+              </div>
+              <div id="messages-list" class="messages-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: STAFF — STUDENT REGISTRATION & ROSTER -->
+        <section id="view-register" class="view-section staff-only" hidden>
+          <div class="editorial-split">
+            <form id="form-register-student" class="panel">
+              <div class="panel-head">
+                <h2>Register New Student</h2>
+              </div>
+              <div class="field">
+                <label for="reg-name">Full Name</label>
+                <input id="reg-name" type="text" placeholder="e.g. Nadia Hassan" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reg-id">Student ID</label>
+                  <input id="reg-id" type="text" placeholder="e.g. 5050" required>
+                </div>
+                <div class="field">
+                  <label for="reg-password">Initial Password</label>
+                  <input id="reg-password" type="text" placeholder="e.g. 2026" required>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reg-class">Class / Cohort</label>
+                  <input id="reg-class" type="text" placeholder="e.g. SE-2026B" required>
+                </div>
+                <div class="field">
+                  <label for="reg-department">Department</label>
+                  <select id="reg-department" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reg-courses">Enrolled Courses (optional, defaults to 3 dept courses)</label>
+                <input id="reg-courses" type="text" placeholder="Leave blank to auto-assign department courses">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Register Student</button>
+              <p id="reg-feedback" class="form-success" hidden></p>
+            </form>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Student Roster</h2>
+                <span id="roster-count" class="mono muted">0 students</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Department</th>
+                      <th scope="col">Class</th>
+                      <th scope="col">Courses</th>
+                    </tr>
+                  </thead>
+                  <tbody id="roster-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: STAFF — MANAGE DEPARTMENTS, SESSIONS & COURSES (CRUD) -->
+        <section id="view-curriculum" class="view-section staff-only" hidden>
+          <div class="dual-grid" style="margin-bottom: 1.5rem;">
+            <form id="form-add-department" class="panel">
+              <div class="panel-head">
+                <h2>Add Department &amp; 3 Sessions</h2>
+              </div>
+              <div class="field">
+                <label for="dept-name">Department Name</label>
+                <input id="dept-name" type="text" placeholder="e.g. Artificial Intelligence" required>
+              </div>
+              <div class="field">
+                <label for="dept-sessions">Sessions (comma-separated, up to 3)</label>
+                <input id="dept-sessions" type="text" placeholder="Machine Learning, NLP Basics, Neural Nets" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Add Department</button>
+              <p id="dept-feedback" class="form-success" hidden></p>
+            </form>
+
+            <form id="form-add-session" class="panel">
+              <div class="panel-head">
+                <h2>Add Session to Department</h2>
+              </div>
+              <div class="field">
+                <label for="sess-dept">Department</label>
+                <select id="sess-dept" required></select>
+              </div>
+              <div class="field">
+                <label for="sess-title">New Session Name</label>
+                <input id="sess-title" type="text" placeholder="e.g. Cloud Security Workshop" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Add Session</button>
+              <p id="sess-feedback" class="form-success" hidden></p>
+            </form>
+          </div>
+
+          <div class="editorial-split">
+            <form id="form-course-crud" class="panel">
+              <div class="panel-head">
+                <h2 id="course-form-title">Add Course</h2>
+                <button type="button" id="btn-cancel-course-edit" class="btn btn-outline btn-sm" hidden>Cancel</button>
+              </div>
+              <input id="course-edit-id" type="hidden">
+              <div class="field">
+                <label for="course-code">Course Code</label>
+                <input id="course-code" type="text" placeholder="e.g. SE-301" required>
+              </div>
+              <div class="field">
+                <label for="course-title">Course Title</label>
+                <input id="course-title" type="text" placeholder="e.g. Distributed Systems" required>
+              </div>
+              <div class="field">
+                <label for="course-dept">Department</label>
+                <select id="course-dept" required></select>
+              </div>
+              <div class="field">
+                <label for="course-credits">Credits</label>
+                <input id="course-credits" type="number" min="1" max="6" value="3" required>
+              </div>
+              <button type="submit" id="btn-save-course" class="btn btn-primary btn-block">Add Course</button>
+              <p id="course-feedback" class="form-success" hidden></p>
+            </form>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Courses Catalog (CRUD)</h2>
+                <span id="catalog-count" class="mono muted">0 courses</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Code</th>
+                      <th scope="col">Title</th>
+                      <th scope="col">Department</th>
+                      <th scope="col" class="num-col">Cr</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="courses-crud-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: STAFF — PUBLISH FEED & EDIT GRADES -->
+        <section id="view-publish" class="view-section staff-only" hidden>
+          <div class="dual-grid">
+            <form id="form-publish-feed" class="panel">
+              <div class="panel-head">
+                <h2>Upload Material / Assignment / Test</h2>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="pub-type">Item Type</label>
+                  <select id="pub-type" required>
+                    <option value="Material">Material</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Test">Test</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pub-course">Course</label>
+                  <select id="pub-course" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pub-title">Title</label>
+                <input id="pub-title" type="text" placeholder="e.g. Lab 04: Dynamic Programming" required>
+              </div>
+              <div class="field">
+                <label for="pub-summary">Summary / File Reference</label>
+                <textarea id="pub-summary" rows="3" placeholder="Brief description or attachment filename (e.g. lab04_dp.pdf)" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Publish to News Feed</button>
+              <p id="pub-feedback" class="form-success" hidden></p>
+            </form>
+
+            <form id="form-edit-grade" class="panel">
+              <div class="panel-head">
+                <h2>Enter / Update Student Result</h2>
+              </div>
+              <div class="field">
+                <label for="grade-student">Student</label>
+                <select id="grade-student" required></select>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="grade-course">Course</label>
+                  <select id="grade-course" required></select>
+                </div>
+                <div class="field">
+                  <label for="grade-score">Score (0–100)</label>
+                  <input id="grade-score" type="number" min="0" max="100" placeholder="92" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="grade-letter">Letter Grade (auto-calculated if blank)</label>
+                <input id="grade-letter" type="text" maxlength="2" placeholder="A">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Save Result</button>
+              <p id="grade-feedback" class="form-success" hidden></p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

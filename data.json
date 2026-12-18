@@ -1,0 +1,137 @@
+{
+  "departments": [
+    {
+      "name": "Software Engineering",
+      "sessions": [
+        "OOP & Design Patterns",
+        "System Architecture & UML",
+        "Testing, CI/CD & SSDLC"
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "sessions": [
+        "Network Defense & Firewalls",
+        "Web Security & Vulnerability Assessment",
+        "Incident Response & Threat Modeling"
+      ]
+    },
+    {
+      "name": "Computer Science",
+      "sessions": [
+        "Data Structures & Algorithms",
+        "Operating Systems Internals",
+        "Discrete Math & Theory of Computation"
+      ]
+    },
+    {
+      "name": "Database Management",
+      "sessions": [
+        "Relational Modeling & SQL Tuning",
+        "Indexing, Transactions & ACID",
+        "Data Warehousing & Backup Recovery"
+      ]
+    },
+    {
+      "name": "Pure IT",
+      "sessions": [
+        "Enterprise Routing & VLANs",
+        "Windows/Linux Server Administration",
+        "Cloud Infrastructure & Service Desk"
+      ]
+    }
+  ],
+  "courses": [
+    { "id": "C-01", "code": "SE-101", "title": "Software Engineering Fundamentals", "department": "Software Engineering", "credits": 3 },
+    { "id": "C-02", "code": "SE-202", "title": "Object-Oriented Programming (Java)", "department": "Software Engineering", "credits": 4 },
+    { "id": "C-03", "code": "SE-301", "title": "Secure Software Development (SSDLC)", "department": "Software Engineering", "credits": 3 },
+    { "id": "C-04", "code": "CY-201", "title": "Network Security & Cryptography", "department": "Cybersecurity", "credits": 3 },
+    { "id": "C-05", "code": "CY-302", "title": "Ethical Hacking & Penetration Testing", "department": "Cybersecurity", "credits": 4 },
+    { "id": "C-06", "code": "CS-201", "title": "Data Structures & Algorithms", "department": "Computer Science", "credits": 4 },
+    { "id": "C-07", "code": "CS-204", "title": "Operating Systems", "department": "Computer Science", "credits": 3 },
+    { "id": "C-08", "code": "DB-201", "title": "Database Management Systems (SQL/Oracle)", "department": "Database Management", "credits": 4 },
+    { "id": "C-09", "code": "DB-302", "title": "Distributed Storage & NoSQL", "department": "Database Management", "credits": 3 },
+    { "id": "C-10", "code": "IT-201", "title": "Computer Networks & Packet Tracer", "department": "Pure IT", "credits": 3 },
+    { "id": "C-11", "code": "IT-205", "title": "Cloud & Virtualization (Docker)", "department": "Pure IT", "credits": 3 },
+    { "id": "C-12", "code": "IT-301", "title": "IT Service Management & Automation", "department": "Pure IT", "credits": 3 }
+  ],
+  "users": {
+    "students": [
+      {
+        "id": "20310",
+        "password": "20310",
+        "name": "Amina Yusuf",
+        "department": "Software Engineering",
+        "classLevel": "SE-2026A",
+        "courses": [
+          "Software Engineering Fundamentals",
+          "Object-Oriented Programming (Java)",
+          "Secure Software Development (SSDLC)"
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "id": "admin",
+        "password": "admin123",
+        "name": "Dr. Farah Warsame",
+        "role": "Registrar & Lead Faculty"
+      }
+    ]
+  },
+  "attendance": [
+    { "studentId": "20310", "session": "OOP & Design Patterns", "attended": 10, "total": 10 },
+    { "studentId": "20310", "session": "System Architecture & UML", "attended": 8, "total": 10 },
+    { "studentId": "20310", "session": "Testing, CI/CD & SSDLC", "attended": 4, "total": 10 }
+  ],
+  "feed": [
+    {
+      "id": "FD-01",
+      "type": "Material",
+      "course": "Object-Oriented Programming (Java)",
+      "title": "Week 06 Lecture Notes: Design Patterns",
+      "summary": "Singleton, Factory, and Observer implementations with UML diagrams. Attached: week06_patterns.pdf.",
+      "date": "2026-12-17 09:30",
+      "author": "Dr. Farah Warsame"
+    },
+    {
+      "id": "FD-02",
+      "type": "Assignment",
+      "course": "Software Engineering Fundamentals",
+      "title": "Lab 03: Architecture & Sequence Diagrams",
+      "summary": "Submit the complete UML package diagram for the student registration module before Friday 17:00.",
+      "date": "2026-12-16 14:15",
+      "author": "Dr. Farah Warsame"
+    },
+    {
+      "id": "FD-03",
+      "type": "Test",
+      "course": "Secure Software Development (SSDLC)",
+      "title": "Midterm Assessment: Threat Modeling",
+      "summary": "Covers STRIDE methodology, input validation, and access control reviews. Duration: 60 minutes.",
+      "date": "2026-12-15 11:00",
+      "author": "Dr. Farah Warsame"
+    }
+  ],
+  "results": [
+    { "studentId": "20310", "course": "Software Engineering Fundamentals", "score": 91, "grade": "A" },
+    { "studentId": "20310", "course": "Object-Oriented Programming (Java)", "score": 84, "grade": "B" },
+    { "studentId": "20310", "course": "Secure Software Development (SSDLC)", "score": 95, "grade": "A" }
+  ],
+  "messages": [
+    {
+      "id": "MSG-01",
+      "fromId": "20310",
+      "toId": "admin",
+      "text": "Good morning Dr. Warsame, could you confirm whether Lab 03 requires sequence diagrams for staff login?",
+      "timestamp": "2026-12-17 10:12"
+    },
+    {
+      "id": "MSG-02",
+      "fromId": "admin",
+      "toId": "20310",
+      "text": "Yes, please include both student and staff authentication sequence diagrams.",
+      "timestamp": "2026-12-17 11:05"
+    }
+  ]
+}
